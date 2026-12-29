@@ -95,5 +95,5 @@
     }
     return { w: s.w, h: s.h, arrows: best.arrows };
   }
-  root.Levels = { make, lane, blocker, SIZES };
+  root.Levels = { make, lane, blocker, SIZES, rng };
 })(typeof module === 'object' ? module.exports : window);

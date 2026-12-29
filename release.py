@@ -3,7 +3,7 @@
 import base64, hashlib, json, pathlib, re
 root = pathlib.Path(__file__).resolve().parent
 names = {'./': 'index.html'} | {f: f for f in
-    ['levels.js', 'game.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png']}
+    ['levels.js', 'arrows.js', 'garden.js', 'tiles.js', 'solitaire.js', 'words.js', 'shell.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png']}
 files = {k: 'sha256-' + base64.b64encode(hashlib.sha256((root / f).read_bytes()).digest()).decode()
          for k, f in names.items()}
 version = hashlib.sha256(json.dumps(files).encode()).hexdigest()[:10]

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Arrows</title>
+<title>Puzzles</title>
 <meta name="theme-color" content="#f6f0e4">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -17,20 +17,28 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;touch-ac
 h1{margin:0;padding:20px 20px 4px;text-align:center;font-size:32px;font-weight:600}
 #stage{position:relative;min-height:0;min-width:0}
 canvas{position:absolute;inset:0;width:100%;height:100%}
-nav{display:flex;gap:28px;justify-content:center;padding:8px 28px 30px}
+nav{display:flex;gap:20px;justify-content:center;padding:8px 28px 30px}
 button{font:600 28px system-ui,Roboto,sans-serif;color:#2b2a33;background:#fffdf8;border:3px solid #b9ab8f;
   border-radius:22px;min-height:84px;padding:12px 34px;touch-action:none}
 button:active{background:#efe4cc}
-nav button{flex:0 1 280px}
+nav button{flex:0 1 280px;min-height:96px;padding:12px 10px}
 nav button[hidden]{display:none}
 @media (max-width:760px) and (orientation:portrait){nav{gap:14px;padding:8px 14px 24px}nav button{font-size:24px;padding:12px 10px}}
 @media (orientation:landscape){
-  #app{grid-template:auto 1fr/1fr 260px}
+  #app{grid-template:auto 1fr/1fr 290px}
   #stage{grid-row:1/3;grid-column:1}
-  h1{padding:40px 16px 0}
-  nav{flex-direction:column;justify-content:center;padding:20px 32px 20px 0}
+  header{padding:20px 24px 0 22px}
+  nav{flex-direction:column;justify-content:center;padding:20px 32px 20px 30px}
   nav button{flex:0 0 auto}
 }
+[hidden]{display:none!important}
+#tip{margin:0;padding:0 24px 6px;text-align:center;font-size:24px;line-height:1.3}
+#home{height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:12px 24px;overflow:auto}
+#games{display:flex;gap:28px;justify-content:center;flex-wrap:wrap}
+#games button{display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 26px 18px;font-size:32px;min-width:min(222px,40vw)}
+#games canvas{position:static;width:min(170px,19vh,25vw);height:min(170px,19vh,25vw)}
+footer{display:flex;gap:28px;justify-content:center;flex-wrap:wrap}
+footer button{min-height:68px;font-size:24px;font-weight:500}
 .panel{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#f6f0e4d9;padding:24px}
 .panel[hidden]{display:none}
 .card{background:#fffdf8;border-radius:32px;padding:36px 44px;display:flex;flex-direction:column;gap:20px;
@@ -42,18 +50,28 @@ nav button[hidden]{display:none}
 </style>
 </head>
 <body>
-<div id="app">
-  <h1 id="title"></h1>
-  <div id="stage"><canvas id="board" aria-label="Arrow puzzle"></canvas></div>
-  <nav><button id="hint">Hint</button><button id="options">Options</button><button id="full" hidden>Full screen</button></nav>
+<div id="home">
+  <h1>Choose a game</h1>
+  <div id="games"></div>
+  <footer><button class="full" hidden>Full screen</button><button id="update">Check for updates</button></footer>
+</div>
+<div id="app" hidden>
+  <header><h1 id="title"></h1><p id="tip"></p></header>
+  <div id="stage"><canvas id="board" aria-label="Puzzle"></canvas></div>
+  <nav><button id="leave">Games</button><button id="undo" hidden>Undo</button><button id="hint">Hint</button><button id="options">Options</button></nav>
 </div>
 <div class="panel" id="won" hidden><div class="card"><p>Well done!</p><button class="main" id="next">Next puzzle</button></div></div>
 <div class="panel" id="menu" hidden><div class="card">
-  <p>Puzzle size</p>
-  <button data-size="small">Small</button><button data-size="medium">Medium</button><button data-size="large">Large</button>
-  <button id="sound"></button><button id="back">Back to the puzzle</button>
+  <p class="size">Puzzle size</p>
+  <button class="size" data-size="small">Small</button><button class="size" data-size="medium">Medium</button><button class="size" data-size="large">Large</button>
+  <button id="sound"></button><button class="full" hidden>Full screen</button><button id="back">Back to the puzzle</button>
 </div></div>
 <script src="levels.js"></script>
-<script src="game.js"></script>
+<script src="arrows.js"></script>
+<script src="garden.js"></script>
+<script src="tiles.js"></script>
+<script src="solitaire.js"></script>
+<script src="words.js"></script>
+<script src="shell.js"></script>
 </body>
 </html>
