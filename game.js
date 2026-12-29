@@ -221,6 +221,14 @@ document.querySelectorAll('[data-size]').forEach(b => press(b, () => {
   if (b.dataset.size !== save.size) { save.size = b.dataset.size; store(); load(); }
 }));
 
+// Full screen is only offered in an ordinary browser tab; the installed app already is.
+const alreadyFull = matchMedia('(display-mode: fullscreen), (display-mode: standalone)');
+const showFull = () => { $('full').hidden = !document.fullscreenEnabled || !!document.fullscreenElement || alreadyFull.matches; };
+press($('full'), () => document.documentElement.requestFullscreen({ navigationUI: 'hide' }).catch(() => {}));
+document.addEventListener('fullscreenchange', showFull);
+alreadyFull.addEventListener('change', showFull);
+showFull();
+
 // ---- soft marimba-like notes
 let audio;
 function note(freqs, volume) {
