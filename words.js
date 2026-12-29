@@ -62,13 +62,13 @@ function block(ctx, x, y, s, ch, look) {
 }
 let lastDraw = 0;
 function draw(ctx, now, pressed) {
-  const { W, H } = view, n = word().length;
+  const { W, H } = view;
   let busy = false;
   if (right && now - right > 1500) { // on to the next word
     right = 0; shown.clear();
     at++; placed = [];
   }
-  const L = spots(), dt = Math.min(50, now - lastDraw);
+  const n = word().length, L = spots(), dt = Math.min(50, now - lastDraw); // only now, as the word may have just changed
   lastDraw = now;
   if (right) busy = true;
   ctx.fillStyle = '#1f5f8b'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
